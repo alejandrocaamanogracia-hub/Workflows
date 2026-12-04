@@ -37,7 +37,7 @@ jobs:
           name: site
           path: site/
   environment:
-    depends-on: build
+    needs: build
     permissions:
       pages: write
       id-token: write
