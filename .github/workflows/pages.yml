@@ -37,6 +37,7 @@ jobs:
           name: site
           path: site/
   environment:
+    runs-on: ubuntu-latest
     name: github-pages
     url: ${{ steps.deployment.outputs.page_url }}
     steps:
