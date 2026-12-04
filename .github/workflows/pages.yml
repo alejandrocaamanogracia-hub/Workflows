@@ -29,8 +29,8 @@ jobs:
         run: npm run openapi:lint
       - name: Generar documentación
         run: npm run docs:build
-      - name: Mostrar la carpeta site/
-        run: mkdir -p site && cp -r site-src/* && cp -r dist/docs/*
+      - name: Mostrar la carpeta site
+        run: mkdir -p site/api && cp site-src/index.html site/ && cp dist/docs/index.html site/api/
       - name: Guardar artefactos
         uses: actions/upload-pages-artifact@v4
         with:
