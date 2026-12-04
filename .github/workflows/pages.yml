@@ -37,7 +37,10 @@ jobs:
           name: site
           path: site/
   environment:
-    runs-on: ubuntu-latest
+    depends-on: build
+    permissions:
+      pages: write
+      id-token: write
     name: github-pages
     url: ${{ steps.deployment.outputs.page_url }}
     steps:
