@@ -52,3 +52,20 @@ jobs:
           tags: |
             ${{ steps.image.outputs.name }}:latest
             ${{ steps.image.outputs.name }}:${{ github.sha }}
+    sbom:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+      - name: Preparar node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Generar el inventario
+        run: npm run sbom
+      - name: Guardar artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: sbom
+          path: sbom/
