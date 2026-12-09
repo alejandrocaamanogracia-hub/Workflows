@@ -49,6 +49,8 @@ jobs:
           GIT_SHA: ${{ github.sha }}
         run: docker compose up -d --build
       - name: Esperar a la version
+        env:
+          GITHUB_SHA: ${{ github.sha }}
         run: node scripts/wait-for-version.js http://localhost:3000 "$GITHUB_SHA" 90
       - name: Smoke tests
         env:
