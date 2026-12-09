@@ -22,9 +22,10 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
       - name: Ejecutar los controles
-        run: npm run lint
-        run: npm run test:unit
-        run: npm test:integration
+        run: | 
+          npm run lint
+          npm run test:unit
+          npm test:integration
   publish:
     needs: verify
     runs-on: ubuntu-latest
