@@ -52,7 +52,9 @@ jobs:
           tags: |
             ${{ steps.image.outputs.name }}:latest
             ${{ steps.image.outputs.name }}:${{ github.sha }}
-    sbom:
+  sbom:
+    runs-on: ubuntu-latest
+    steps:
       - name: Descargar codigo
         uses: actions/checkout@v4
       - name: Preparar node
