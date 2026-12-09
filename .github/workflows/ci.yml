@@ -45,7 +45,7 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
       - name: Construir y arrancar
-        env: 
+        env:
           GIT_SHA: ${{ github.sha }}
         run: docker compose up -d --build
       - name: Esperar a la version
