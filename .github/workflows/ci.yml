@@ -56,7 +56,7 @@ jobs:
         env:
           BASE_URL: http://localhost:3000
           EXPECTED_VERSION: ${{ github.sha }}
-        run: npm run test:e2e:smoke
+        run: npm run test:e2e
       - name: Mostrar logs
         if: failure()
         run: docker compose logs
