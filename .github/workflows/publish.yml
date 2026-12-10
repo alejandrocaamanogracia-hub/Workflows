@@ -67,7 +67,7 @@ jobs:
       - name: Generar el inventario
         run: npm run sbom
       - name: Guardar artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: sbom
           path: sbom/
