@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   verify:
+    needs: 
     runs-on: ubuntu-latest
     steps:
       - name: Descargar codigo
@@ -53,6 +54,7 @@ jobs:
             ${{ steps.image.outputs.name }}:latest
             ${{ steps.image.outputs.name }}:${{ github.sha }}
   sbom:
+    needs: verify
     runs-on: ubuntu-latest
     steps:
       - name: Descargar codigo
