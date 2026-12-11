@@ -32,7 +32,7 @@ jobs:
       - name: Mostrar la carpeta site
         run: mkdir -p site/api && cp site-src/index.html site/ && cp dist/docs/index.html site/api/
       - name: Guardar artefactos
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site/
   deploy:
